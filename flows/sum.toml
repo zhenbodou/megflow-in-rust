@@ -1,0 +1,25 @@
+main = "Double"
+[[graphs]]
+name = "Sum"
+inputs = [
+    { name = "a", cap = 1, ports = ["add:a"] },
+    { name = "b", cap = 1, ports = ["add:b"] }
+]
+outputs = [{ name = "c", cap = 1, ports = ["add:c"] }]
+nodes = [{ name = "add", ty = "BinaryOpr" }]
+
+[[graphs]]
+name = "Double"
+inputs = [{ name = "inp", cap = 1, ports = ["t1:inp", "t2:inp"] }]
+outputs = [{ name = "out", cap = 2, ports = ["t3:out"] }]
+nodes = [
+    { name = "sub", ty = "Sum" },
+    { name = "t1", ty = "Transform" },
+    { name = "t2", ty = "Transform" },
+    { name = "t3", ty = "Transform" }
+]
+connections = [
+    { cap = 1, ports = ["t1:out", "sub:a"] },
+    { cap = 1, ports = ["t2:out", "sub:b"] },
+    { cap = 1, ports = ["t3:inp", "sub:c"] }
+]

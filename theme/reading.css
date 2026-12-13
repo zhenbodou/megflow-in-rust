@@ -1,0 +1,79 @@
+/* Use mdBook's theme variables, including in the dark themes. */
+.content main {
+    --mf-rule: color-mix(in srgb, var(--fg) 20%, var(--bg));
+    --mf-wash: color-mix(in srgb, var(--links) 7%, var(--bg));
+    --mf-ink: color-mix(in srgb, var(--links) 74%, var(--fg));
+    line-height: 1.78;
+    overflow-wrap: anywhere;
+}
+.content main h1, .content main h2, .content main h3 { line-height: 1.4; }
+.content main pre { line-height: 1.55; overflow-wrap: normal; }
+.content main :not(pre) > code { font-size: .9em; }
+.content main th, .content main td { padding: .42em .7em; }
+.content main blockquote { border-inline-start: 3px solid var(--mf-ink); padding: .3em 1em; margin-inline: 0; }
+.content main details { border: 1px solid var(--mf-rule); border-radius: 8px; padding: .75em 1em; margin-block: 1.2em; }
+.content main summary { cursor: pointer; color: var(--mf-ink); font-weight: 600; }
+.content main details[open] summary { margin-bottom: .65em; }
+.mf-flow, .mf-view > section { display: flex; align-items: center; gap: .7em; }
+.mf-flow { margin-block: 1.6em; }
+.mf-flow div, .mf-view section div { flex: 1; background: var(--mf-wash); border-radius: .45em; text-align: center; padding: .8em .4em; }
+.mf-flow small, .mf-view small { display: block; font-size: .85em; color: var(--mf-ink); }
+.mf-flow b, .mf-view b { display: block; font-variant-numeric: tabular-nums; }
+.mf-flow span { color: var(--mf-ink); font-size: 1.3em; }
+.mf-lab { min-inline-size: 0; border: 1px solid var(--mf-rule); border-radius: 10px; padding: .7em 1em; margin: 1.5em 0; }
+.mf-lab legend { font-weight: 650; padding: 0 .4em; }
+.mf-lab input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.mf-lab label { cursor: pointer; display: inline-block; font-size: .9em; padding: .43em .72em; margin: .18em .35em .18em 0; border: 1px solid var(--mf-rule); border-radius: 6px; }
+.mf-lab label:hover { border-color: var(--mf-ink); }
+.mf-lab input:focus-visible + label { outline: 2px solid var(--mf-ink); outline-offset: 2px; }
+.mf-lab input:checked + label { background: var(--fg); color: var(--bg); }
+.mf-view { display: none; margin-top: .8em; }
+.mf-view p { margin: .6em 0 .2em; }
+.mf-lab input:nth-of-type(1):checked ~ .mf-view:nth-of-type(1),
+.mf-lab input:nth-of-type(2):checked ~ .mf-view:nth-of-type(2),
+.mf-lab input:nth-of-type(3):checked ~ .mf-view:nth-of-type(3),
+.mf-lab input:nth-of-type(4):checked ~ .mf-view:nth-of-type(4),
+.mf-lab input:nth-of-type(5):checked ~ .mf-view:nth-of-type(5),
+.mf-lab input:nth-of-type(6):checked ~ .mf-view:nth-of-type(6) { display: block; }
+@media (max-width: 560px) {
+    .mf-flow { flex-direction: column; gap: .25em; }
+    .mf-flow div { width: 95%; }
+    .mf-flow span { transform: rotate(90deg); line-height: 1; }
+    .mf-view > section { display: grid; grid-template-columns: 1fr; gap: .35em; }
+    .mf-view section div { display: flex; justify-content: space-between; align-items: baseline; gap: .5em; padding: .4em .6em; }
+}
+@media print {
+    .mf-lab label, .mf-lab input { display: none; }
+    .mf-view { display: block; break-inside: avoid; }
+    .mf-view::before { content: attr(data-step); font-weight: bold; }
+}
+
+/* Reader exercises are separate from copied Rust and shell fragments. */
+.mf-try { padding: 1em 1.15em; border: 1px solid var(--mf-rule); border-radius: 12px; margin: 1.25em 0; }
+.mf-try [hidden] { display: none !important; }
+.mf-try strong { display: block; margin-bottom: .6em; }
+.mf-try .mf-flow { margin-block: .85em; }
+.mf-try p { margin: .5em 0 .1em; }
+.mf-sliders label { display: grid; grid-template-columns: 5.5em minmax(0,1fr) 2.6em; align-items: center; padding: .28em 0; }
+.mf-sliders input { width: 100%; margin: 0; cursor: pointer; accent-color: var(--mf-ink); }
+.mf-sliders output { text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; }
+.mf-controls { display: flex; flex-wrap: wrap; gap: .5em; margin-block: .9em; }
+.mf-controls button { background: var(--mf-wash); border: 1px solid var(--mf-rule); border-radius: 7px; color: var(--mf-ink); padding: .55em .8em; font: inherit; font-size: .91em; cursor: pointer; }
+.mf-controls button:last-child { background: var(--bg); color: var(--fg); }
+.mf-controls button:disabled { opacity: .55; text-decoration: line-through; cursor: default; }
+.mf-controls button:enabled:hover { border-color: var(--mf-ink); }
+.mf-result { display: flex; align-items: center; gap: 1.25em; border-top: 1px solid var(--mf-rule); padding-top: 1em; }
+.mf-result p { margin: 0; }
+.mf-pixels { display: flex; border: 1px solid var(--mf-rule); border-radius: .45em; overflow: hidden; flex-shrink: 0; }
+.mf-pixels i { display: block; width: clamp(2em, 6vw, 3.8em); aspect-ratio: 1; }
+.mf-instruction { font-size: .91em; color: var(--mf-ink); font-weight: 600; margin-block: .95em .3em; }
+.mf-instruction + pre { margin-top: 0; }
+.mf-instruction.read { color: var(--fg); font-weight: 500; }
+.mf-instruction.term { color: var(--mf-ink); }
+@media print { .mf-controls, .mf-sliders { display: none; } }
+.mf-desk { border: 1px solid var(--mf-rule); border-radius: .55em; overflow: hidden; margin-block: 1.2em; }
+.mf-desk > div { display: grid; gap: .38em; padding: .9em 1.15em; }
+.mf-desk > div + div { border-top: 1px solid var(--mf-rule); background: var(--mf-wash); }
+.mf-desk small { font-weight: 650; color: var(--mf-ink); }
+.mf-desk span { font-size: .92em; }
+.mf-desk code { white-space: pre-wrap; }

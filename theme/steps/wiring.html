@@ -1,0 +1,13 @@
+<fieldset class="mf-lab">
+<legend>追踪一条线，从字符串到两个端点</legend>
+<input type="radio" id="wiring-0" name="mf-wiring" checked><label for="wiring-0">① 解析名字</label>
+<input type="radio" id="wiring-1" name="mf-wiring"><label for="wiring-1">② 建队列</label>
+<input type="radio" id="wiring-2" name="mf-wiring"><label for="wiring-2">③ 暂存</label>
+<input type="radio" id="wiring-3" name="mf-wiring"><label for="wiring-3">④ 交给节点</label>
+<input type="radio" id="wiring-4" name="mf-wiring"><label for="wiring-4">⑤ 验证</label>
+<div class="mf-view" data-step="① 解析名字"><section><div><small>发送方</small><b>a:out</b></div><div><small>这一步在做什么</small><b>查 valid</b></div><div><small>接收方</small><b>b:inp</b></div></section><p>传入顺序是 b:inp、a:out。前一个查到 true，归入 targets。后一个查到 false，归入 sources。</p></div>
+<div class="mf-view" data-step="② 建队列"><section><div><small>发送方</small><b>tx</b></div><div><small>这一步在做什么</small><b>容量 1</b></div><div><small>接收方</small><b>rx</b></div></section><p>一次 bounded(1) 同时给出两个端点。若分别创建两次，a 写的队列和 b 读的队列会是两条不同的队列。</p></div>
+<div class="mf-view" data-step="③ 暂存"><section><div><small>发送方</small><b>writers[a:out]</b></div><div><small>这一步在做什么</small><b>同一条通道</b></div><div><small>接收方</small><b>readers[b:inp]</b></div></section><p>接线器服务于整张图，用带节点名的键区分 a 和 b。只有一个接收者，无需广播任务。</p></div>
+<div class="mf-view" data-step="④ 交给节点"><section><div><small>发送方</small><b>a.outputs[out]</b></div><div><small>这一步在做什么</small><b>take 移交端点</b></div><div><small>接收方</small><b>b.inputs[inp]</b></div></section><p>端点进入各自的 Ports，节点内部只看短名字。此时接线器不再保留这两个句柄。</p></div>
+<div class="mf-view" data-step="⑤ 验证"><section><div><small>发送方</small><b>发出 16</b></div><div><small>这一步在做什么</small><b>16 先入队再出队</b></div><div><small>接收方</small><b>读出 16</b></div></section><p>测试只做了一次发送和接收。它没有启动节点循环，也足以证明这两个端点连通。</p></div>
+</fieldset>
