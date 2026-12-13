@@ -1,0 +1,23 @@
+main = "Camera"
+
+[[graphs]]
+name = "Measure"
+inputs = [{ name = "pixels", cap = 1, ports = ["mean:inp"] }]
+outputs = [{ name = "value", cap = 1, ports = ["mean:out"] }]
+nodes = [{ name = "mean", ty = "Mean" }]
+
+[[graphs]]
+name = "Camera"
+inputs = [{ name = "in", cap = 1, ports = ["sensor:pixels"] }]
+outputs = [
+    { name = "log", cap = 1, ports = ["record:out"] },
+    { name = "status", cap = 1, ports = ["judge:out"] }
+]
+nodes = [
+    { name = "sensor", ty = "Measure" },
+    { name = "record", ty = "Transport" },
+    { name = "judge", ty = "Threshold", limit = 100 }
+]
+connections = [
+    { cap = 1, ports = ["sensor:value", "record:inp", "judge:inp"] }
+]

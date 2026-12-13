@@ -1,0 +1,15 @@
+[book]
+title = "用 Rust 从零实现 MegFlow 的核心机制"
+language = "zh-CN"
+src = "src"
+
+[output.html]
+default-theme = "light"
+additional-css = ["theme/reading.css"]
+additional-js = ["theme/lesson-core.js", "theme/lesson.js"]
+
+[rust]
+edition = "2021"
+
+[output.html.playground]
+runnable = false

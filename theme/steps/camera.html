@@ -1,0 +1,13 @@
+<fieldset class="mf-lab">
+<legend>跟着第二帧走，序号从 0 开始</legend>
+<input type="radio" id="camera-0" name="mf-camera" checked><label for="camera-0">① 送入</label>
+<input type="radio" id="camera-1" name="mf-camera"><label for="camera-1">② 进入子图</label>
+<input type="radio" id="camera-2" name="mf-camera"><label for="camera-2">③ 算平均</label>
+<input type="radio" id="camera-3" name="mf-camera"><label for="camera-3">④ 广播</label>
+<input type="radio" id="camera-4" name="mf-camera"><label for="camera-4">⑤ 读结果</label>
+<div class="mf-view" data-step="① 送入"><section><div><small>当前位置</small><b>外部 in</b></div><div><small>信里的内容</small><b>[80, 120]</b></div><div><small>partial_id</small><b>1</b></div></section><p>数组变成一份像素向量。enumerate 从 0 开始，所以第二帧的号码是 1。</p></div>
+<div class="mf-view" data-step="② 进入子图"><section><div><small>当前位置</small><b>mean:inp</b></div><div><small>信里的内容</small><b>[80, 120]</b></div><div><small>partial_id</small><b>1</b></div></section><p>sensor:pixels 是子图外部的名字，里面连接到 mean:inp。这一步只换了观察位置，没做计算。</p></div>
+<div class="mf-view" data-step="③ 算平均"><section><div><small>当前位置</small><b>mean:out</b></div><div><small>信里的内容</small><b>100</b></div><div><small>partial_id</small><b>1</b></div></section><p>80 加 120 得到 200，除以 2 得到 100。map 更换内容，保留帧号。共享计数器在此加一。</p></div>
+<div class="mf-view" data-step="④ 广播"><section><div><small>当前位置</small><b>两条支路</b></div><div><small>信里的内容</small><b>两份信封共享 100</b></div><div><small>partial_id</small><b>1 和 1</b></div></section><p>一份给 record，另一份给 judge。两边读取相同的数值，无需重复算平均亮度。</p></div>
+<div class="mf-view" data-step="⑤ 读结果"><section><div><small>当前位置</small><b>log 与 status</b></div><div><small>信里的内容</small><b>100 和“正常”</b></div><div><small>partial_id</small><b>1 和 1</b></div></section><p>100 小于 100 不成立，所以判断为正常。示例最后只收集内容，进入 collect 之前信封仍带着帧号。</p></div>
+</fieldset>

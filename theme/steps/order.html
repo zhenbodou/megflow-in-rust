@@ -1,0 +1,15 @@
+<fieldset class="mf-lab">
+<legend>每到一封信，先看 next 在等谁</legend>
+<input type="radio" id="order-0" name="mf-order" checked><label for="order-0">① 开始</label>
+<input type="radio" id="order-1" name="mf-order"><label for="order-1">② 收到 2</label>
+<input type="radio" id="order-2" name="mf-order"><label for="order-2">③ 收到 0</label>
+<input type="radio" id="order-3" name="mf-order"><label for="order-3">④ 收到 1</label>
+<input type="radio" id="order-4" name="mf-order"><label for="order-4">⑤ 再查一次</label>
+<input type="radio" id="order-5" name="mf-order"><label for="order-5">⑥ 入口关闭</label>
+<div class="mf-view" data-step="① 开始"><section><div><small>下一封要等的序号</small><b>0</b></div><div><small>缓存中的序号</small><b>空</b></div><div><small>已输出的序号</small><b>空</b></div></section><p>序号和内容分开。这里的 0、1、2 是快递单上的编号，实际数据分别是 10、11、12。</p></div>
+<div class="mf-view" data-step="② 收到 2"><section><div><small>下一封要等的序号</small><b>0</b></div><div><small>缓存中的序号</small><b>2</b></div><div><small>已输出的序号</small><b>空</b></div></section><p>先把 2 存好。查找 0 失败，退出本轮内层循环，回去接下一封。</p></div>
+<div class="mf-view" data-step="③ 收到 0"><section><div><small>下一封要等的序号</small><b>1</b></div><div><small>缓存中的序号</small><b>2</b></div><div><small>已输出的序号</small><b>0</b></div></section><p>放入 0，立即取出并发走。next 加一。找不到 1，所以 2 还得等。</p></div>
+<div class="mf-view" data-step="④ 收到 1"><section><div><small>下一封要等的序号</small><b>2</b></div><div><small>缓存中的序号</small><b>2</b></div><div><small>已输出的序号</small><b>0、1</b></div></section><p>先发走刚收到的 1。此时还在同一次 exec 里，别急着去收新消息。</p></div>
+<div class="mf-view" data-step="⑤ 再查一次"><section><div><small>下一封要等的序号</small><b>3</b></div><div><small>缓存中的序号</small><b>空</b></div><div><small>已输出的序号</small><b>0、1、2</b></div></section><p>while let 又检查一次，发现 2 已经到了。发完 2，查不到 3，才结束本轮。</p></div>
+<div class="mf-view" data-step="⑥ 入口关闭"><section><div><small>下一封要等的序号</small><b>3</b></div><div><small>缓存中的序号</small><b>空</b></div><div><small>已输出的序号</small><b>0、1、2</b></div></section><p>缓存为空，可以收尾。若刚才跳过了 1，这时仍有 2 在等，便会报告缺少序号 1。</p></div>
+</fieldset>

@@ -1,0 +1,15 @@
+<fieldset class="mf-lab">
+<legend>容量为 1，演示只发两条的过程</legend>
+<input type="radio" id="queue-0" name="mf-queue" checked><label for="queue-0">① 放 1</label>
+<input type="radio" id="queue-1" name="mf-queue"><label for="queue-1">② 试放 2</label>
+<input type="radio" id="queue-2" name="mf-queue"><label for="queue-2">③ 取 1</label>
+<input type="radio" id="queue-3" name="mf-queue"><label for="queue-3">④ 放 2</label>
+<input type="radio" id="queue-4" name="mf-queue"><label for="queue-4">⑤ 关闭</label>
+<input type="radio" id="queue-5" name="mf-queue"><label for="queue-5">⑥ 取完</label>
+<div class="mf-view" data-step="① 放 1"><section><div><small>发送方</small><b>第一次成功</b></div><div><small>队列里的值</small><b>1</b></div><div><small>接收方</small><b>还没取</b></div></section><p>第一个 send 发现格子空着，把 1 放进去，随即返回。</p></div>
+<div class="mf-view" data-step="② 试放 2"><section><div><small>发送方</small><b>等空位</b></div><div><small>队列里的值</small><b>1</b></div><div><small>接收方</small><b>还没取</b></div></section><p>2 还在发送方手上。它已经打印“准备放 2”，却不能打印“已放入 2”。</p></div>
+<div class="mf-view" data-step="③ 取 1"><section><div><small>发送方</small><b>可以继续</b></div><div><small>队列里的值</small><b>空</b></div><div><small>接收方</small><b>拿到 1</b></div></section><p>接收方取走 1。发送方被唤醒，什么时候再次获得执行机会由运行时安排。</p></div>
+<div class="mf-view" data-step="④ 放 2"><section><div><small>发送方</small><b>第二次成功</b></div><div><small>队列里的值</small><b>2</b></div><div><small>接收方</small><b>已收到 1</b></div></section><p>第二次 send 终于完成。这里要区分“进了队列”和“已被接收方处理”。</p></div>
+<div class="mf-view" data-step="⑤ 关闭"><section><div><small>发送方</small><b>不再发送</b></div><div><small>队列里的值</small><b>2</b></div><div><small>接收方</small><b>还能取 2</b></div></section><p>close 关掉的是新消息的入口。已经排队的 2 不会消失。</p></div>
+<div class="mf-view" data-step="⑥ 取完"><section><div><small>发送方</small><b>已关闭</b></div><div><small>队列里的值</small><b>空</b></div><div><small>接收方</small><b>取到 2，再读为 None</b></div></section><p>现在既不会有新消息，又没有存货。下一次接收返回 None，消费循环退出。</p></div>
+</fieldset>

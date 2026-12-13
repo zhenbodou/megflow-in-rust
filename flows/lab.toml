@@ -1,0 +1,8 @@
+main = "Stats"
+[[graphs]]
+name = "Stats"
+nodes = [
+    { name = "numbers", ty = "Source", end = 5 },
+    { name = "sum", ty = "Total" }
+]
+connections = [{ cap = 1, ports = ["numbers:out", "sum:inp"] }]

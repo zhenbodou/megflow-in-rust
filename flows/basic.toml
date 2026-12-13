@@ -1,0 +1,11 @@
+main = "Example"
+
+[[graphs]]
+name = "Example"
+inputs = [{ name = "in", cap = 1, ports = ["a:inp"] }]
+outputs = [{ name = "out", cap = 1, ports = ["b:out"] }]
+nodes = [
+    { name = "a", ty = "Transport", cloned = 2 },
+    { name = "b", ty = "Reorder" }
+]
+connections = [{ cap = 1, ports = ["a:out", "b:inp"] }]
